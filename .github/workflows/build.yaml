@@ -49,6 +49,7 @@ jobs:
     secrets: inherit
     strategy:
       fail-fast: ${{ github.event_name == 'pull_request' }}
+      max-parallel: 4
       matrix:
         kotlin-version: ${{ fromJSON(needs.koltin-versions.outputs.versions) }}
         java-version: [ 11, 17, 21 ]
